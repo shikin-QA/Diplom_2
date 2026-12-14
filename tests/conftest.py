@@ -2,6 +2,7 @@ import pytest
 import requests
 from faker import Faker
 
+from config import API_URL
 from api.auth_api import AuthApi
 from api.order_api import OrderApi
 
@@ -36,7 +37,8 @@ def unique_user():
 @pytest.fixture
 def registered_user(auth_api, unique_user):
     response = auth_api.register(**unique_user)
-    assert response.status_code == 200, f"Не удалось создать пользователя: {response.text}"
+    if response.status_code != 200:
+        pytest.fail(f"Не удалось создать пользователя: {response.text}")
     data = response.json()
     yield {
         "user": unique_user,
@@ -53,6 +55,7 @@ def auth_token(registered_user):
 
 @pytest.fixture(scope="session")
 def ingredient_ids():
-    response = requests.get("https://stellarburgers.education-services.ru/api/ingredients")
-    assert response.status_code == 200
+    response = requests.get(f"{API_URL}/ingredients")
+    if response.status_code != 200:
+        pytest.fail(f"Не удалось получить ингредиенты: {response.text}")
     return [item["_id"] for item in response.json()["data"]]

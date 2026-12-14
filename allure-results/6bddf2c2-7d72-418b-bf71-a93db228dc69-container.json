@@ -1,0 +1,1 @@
+{"uuid": "e6c3fa07-b2fd-47f5-9352-fce6fa8cb8d3", "befores": [{"name": "email_suffix", "status": "passed", "start": 1797270097579, "stop": 1797270097579}], "afters": [{"name": "email_suffix::<lambda>", "start": 1797270097668}], "start": 1797270097579, "stop": 1797270097668}
